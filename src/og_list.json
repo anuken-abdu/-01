@@ -1,0 +1,102 @@
+{
+ "/": [
+  "home",
+  "Эвакуатор в Астане"
+ ],
+ "/uslugi/": [
+  "uslugi",
+  "Услуги эвакуатора в Астане"
+ ],
+ "/uslugi/evakuaciya-legkovyh/": [
+  "uslugi-evakuaciya-legkovyh",
+  "Легковые автомобили"
+ ],
+ "/uslugi/evakuaciya-vnedorozhnikov/": [
+  "uslugi-evakuaciya-vnedorozhnikov",
+  "Внедорожники и кроссоверы"
+ ],
+ "/uslugi/gruzovoy-evakuator/": [
+  "uslugi-gruzovoy-evakuator",
+  "Грузовой эвакуатор"
+ ],
+ "/uslugi/perevozka-spectehniki/": [
+  "uslugi-perevozka-spectehniki",
+  "Спецтехника"
+ ],
+ "/uslugi/evakuaciya-posle-dtp/": [
+  "uslugi-evakuaciya-posle-dtp",
+  "Эвакуация после ДТП"
+ ],
+ "/uslugi/evakuaciya-pri-polomke/": [
+  "uslugi-evakuaciya-pri-polomke",
+  "Поломка на дороге"
+ ],
+ "/mezhgorod/": [
+  "mezhgorod",
+  "Межгород из Астаны"
+ ],
+ "/mezhgorod/astana-almaty/": [
+  "mezhgorod-astana-almaty",
+  "Астана — Алматы"
+ ],
+ "/mezhgorod/astana-karaganda/": [
+  "mezhgorod-astana-karaganda",
+  "Астана — Караганда"
+ ],
+ "/mezhgorod/astana-shchuchinsk/": [
+  "mezhgorod-astana-shchuchinsk",
+  "Астана — Щучинск и Бурабай"
+ ],
+ "/mezhgorod/astana-kokshetau/": [
+  "mezhgorod-astana-kokshetau",
+  "Астана — Кокшетау"
+ ],
+ "/mezhgorod/astana-pavlodar/": [
+  "mezhgorod-astana-pavlodar",
+  "Астана — Павлодар"
+ ],
+ "/mezhgorod/astana-petropavlovsk/": [
+  "mezhgorod-astana-petropavlovsk",
+  "Астана — Петропавловск"
+ ],
+ "/mezhgorod/astana-kostanay/": [
+  "mezhgorod-astana-kostanay",
+  "Астана — Костанай"
+ ],
+ "/mezhgorod/astana-shymkent/": [
+  "mezhgorod-astana-shymkent",
+  "Астана — Шымкент"
+ ],
+ "/mezhgorod/astana-aktobe/": [
+  "mezhgorod-astana-aktobe",
+  "Астана — Актобе"
+ ],
+ "/mezhgorod/astana-ust-kamenogorsk/": [
+  "mezhgorod-astana-ust-kamenogorsk",
+  "Астана — Усть-Каменогорск"
+ ],
+ "/mezhgorod/astana-temirtau/": [
+  "mezhgorod-astana-temirtau",
+  "Астана — Темиртау"
+ ],
+ "/mezhgorod/astana-stepnogorsk/": [
+  "mezhgorod-astana-stepnogorsk",
+  "Астана — Степногорск"
+ ],
+ "/kosshy/": [
+  "kosshy",
+  "Эвакуатор в Косшы"
+ ],
+ "/voprosy/": [
+  "voprosy",
+  "Вопросы об эвакуаторе"
+ ],
+ "/kontakty/": [
+  "kontakty",
+  "Контакты"
+ ],
+ "/politika/": [
+  "politika",
+  "Политика конфиденциальности"
+ ]
+}
