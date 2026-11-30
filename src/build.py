@@ -260,7 +260,7 @@ def build_meta():
           "", "## Услуги"] + [f"- [{s['short']}]({SITE}/uslugi/{s['slug']}/): {s['text']}" for s in SERVICES] + \
          [f"- [Межгород]({SITE}/mezhgorod/): {CITY_FROM} в любой город Казахстана и обратно", "", "## Направления межгорода"] + \
          [f"- [{CITY} — {r[1]}]({SITE}/mezhgorod/{r[0]}/): {CITY_FROM} {r[2]} и {r[3]} {CITY_TO}" for r in ROUTES] + [f"- Также: {', '.join(OTHER_CITIES)}", "",
-         f"## {REGION}", f"- [Эвакуатор {SAT['v']}]({SITE}/{SAT['slug']}/)", "- Города: " + ", ".join(TOWNS), "- Города области: " + ", ".join(DISTRICT_CENTERS), "", "## Как вызвать"] + \
+         f"## {REGION}", f"- [Эвакуатор {SAT['v']}]({SITE}/{SAT['slug']}/)", "- Пригороды: " + ", ".join(TOWNS), "- Города области: " + ", ".join(DISTRICT_CENTERS), "", "## Как вызвать"] + \
          [f"- {t}: {d}" for t, d in CALL_INFO] + ["", "## Частые вопросы"] + [f"- {q} {a}" for q, a in FAQ]
     (DIST / "llms.txt").write_text("\n".join(ll) + "\n", encoding="utf-8")
     (DIST / "site.webmanifest").write_text(json.dumps({"name": BRAND, "short_name": "Эвакуатор", "start_url": "/", "display": "browser", "background_color": "#ffffff", "theme_color": "#ffffff",
