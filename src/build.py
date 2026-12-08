@@ -252,7 +252,7 @@ def build_meta():
     sm = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{'1.0' if u == '/' else '0.8'}</priority></url>\n" for u in urls)
     (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n', encoding="utf-8")
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Bingbot", "YandexBot"]
-    (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /stats/\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     ll = [f"# {BRAND}", "", f"> {LEAD}", "", "## Главное",
           f"- Город: {CITY} (Казахстан), районы {', '.join(CITY_DISTRICTS)}; пригороды {', '.join(TOWNS)}; {REGION}", f"- Межгород: перевозка автомобилей {CITY_FROM} по всему Казахстану и обратно",
           f"- Телефон: {PHONE_LOCAL} ({PHONE}), WhatsApp: https://wa.me/{WA} (можно отправить геолокацию)"] + ([f"- Instagram: {INSTAGRAM} ({INSTAGRAM_NICK})"] if INSTAGRAM else []) + ([f"- Режим работы: {HOURS}"] if HOURS else []) + [
@@ -263,6 +263,9 @@ def build_meta():
          f"## {REGION}", f"- [Эвакуатор {SAT['v']}]({SITE}/{SAT['slug']}/)", "- Пригороды: " + ", ".join(TOWNS), "- Города области: " + ", ".join(DISTRICT_CENTERS), "", "## Как вызвать"] + \
          [f"- {t}: {d}" for t, d in CALL_INFO] + ["", "## Частые вопросы"] + [f"- {q} {a}" for q, a in FAQ]
     (DIST / "llms.txt").write_text("\n".join(ll) + "\n", encoding="utf-8")
+    (DIST / "stats").mkdir(parents=True, exist_ok=True)
+    names = json.dumps({u: v[1] for u, v in OG.items()}, ensure_ascii=False)
+    (DIST / "stats" / "index.html").write_text((ROOT / "src" / "stats.html").read_text(encoding="utf-8").replace("/*PAGES*/{}", names), encoding="utf-8")
     (DIST / "site.webmanifest").write_text(json.dumps({"name": BRAND, "short_name": "Эвакуатор", "start_url": "/", "display": "browser", "background_color": "#ffffff", "theme_color": "#ffffff",
         "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False), encoding="utf-8")
     (ROOT / "src" / "og_list.json").write_text(json.dumps(OG, ensure_ascii=False, indent=1), encoding="utf-8")

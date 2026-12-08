@@ -7,4 +7,4 @@
 - `src/render_brand.py` — иконки и картинки превью (нужен Playwright), запускать локально после смены заголовков.
 - `api/chat.js` — ИИ-помощник; без `ANTHROPIC_API_KEY` чат отвечает по встроенной базе.
 
-Временно: контакты Anuken и адрес evakuator01.vercel.app — заменить на данные клиента.
+Домен: www.evakuator01.kz (через казахстанский сервер). Статистика: stats.evakuator01.kz, отчёты в Telegram.

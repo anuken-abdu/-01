@@ -4,12 +4,12 @@
 # ---------- настройки ----------
 BRAND = "Эвакуатор 01"               # рабочее название (01 — код Астаны), поменять на название клиента
 LOGO_NUM = "01"
-SITE = "https://evakuator01.vercel.app"  # ВРЕМЕННО — поменять на домен клиента (с www)
-DOMAIN = "evakuator01.vercel.app"
-PHONE = "+7 707 453 45 18"            # ВРЕМЕННО — контакты Anuken, поменять на номер клиента
-PHONE_LOCAL = "8 707 453 45 18"
-TEL = "+77074534518"
-WA = "77074534518"
+SITE = "https://www.evakuator01.kz"
+DOMAIN = "evakuator01.kz"
+PHONE = "+7 701 403 14 34"
+PHONE_LOCAL = "8 701 403 14 34"
+TEL = "+77014031434"
+WA = "77014031434"
 INSTAGRAM = ""                       # ссылка на Instagram, если появится
 INSTAGRAM_NICK = ""
 WORK_24 = False                      # True — если клиент подтвердит, что работают круглосуточно

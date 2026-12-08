@@ -26,9 +26,30 @@
       if (ev === "call") window.gtag("event", "ads_conversion_phone_call_lead", { transport_type: "beacon" });
     } catch (e) {}
   }
+  /* ---------- отчёт о посетителях (Telegram) ---------- */
+  var T0 = Date.now(), sent = {};
+  function hit(t) {
+    try {
+      if (navigator.webdriver) return;
+      var st = window.sessionStorage, ls = window.localStorage;
+      if (t === "pv") { if (st.getItem("_h1")) return; st.setItem("_h1", "1"); ls.setItem("_h1n", String((+ls.getItem("_h1n") || 0) + 1)); }
+      else { if (sent[t] && Date.now() - sent[t] < 60000) return; sent[t] = Date.now(); }
+      var q = {}, u = new URLSearchParams(location.search);
+      ["gclid", "gbraid", "wbraid", "utm_source", "utm_campaign", "source"].forEach(function (k) { var v = u.get(k); if (v) q[k] = v.slice(0, 80); });
+      if (t === "pv") st.setItem("_h1q", JSON.stringify({ q: q, r: document.referrer || "" }));
+      var first = {}; try { first = JSON.parse(st.getItem("_h1q") || "{}"); } catch (e) {}
+      var data = JSON.stringify({ t: t, p: location.pathname, r: first.r || document.referrer || "", q: first.q || q, n: +ls.getItem("_h1n") || 1, d: t === "pv" ? 0 : Math.round((Date.now() - T0) / 1000) });
+      if (navigator.sendBeacon) navigator.sendBeacon("/api/hit/", new Blob([data], { type: "application/json" }));
+      else fetch("/api/hit/", { method: "POST", headers: { "content-type": "application/json" }, body: data, keepalive: true });
+    } catch (e) {}
+  }
+  window.__hit = hit;
+  setTimeout(function () { hit("pv"); }, 1200);
+  window.addEventListener("appinstalled", function () { hit("app"); });
   document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("[data-ev]"); if (a) conv(a.getAttribute("data-ev"));
+    var a = e.target.closest && e.target.closest("[data-ev]"); if (a) { conv(a.getAttribute("data-ev")); hit(a.getAttribute("data-ev")); }
   });
+
 
   /* ---------- назад / наверх ---------- */
   var bBack = $(".fl-back"), bTop = $(".fl-top");
@@ -61,7 +82,7 @@
   var PH = CFG.phone || "", H24 = !!CFG.h24;
 
   function openChat() {
-    chat.hidden = false; body.classList.add("chat-open"); fab.setAttribute("aria-expanded", "true");
+    chat.hidden = false; body.classList.add("chat-open"); if (window.__hit) window.__hit("chat"); fab.setAttribute("aria-expanded", "true");
     if (!started) { started = true; say("Здравствуйте! Я онлайн-помощник эвакуатора в Астане. Подскажу по вызову, межгороду и стоимости. Что случилось с машиной и где она сейчас?", QUICK); }
     if (window.innerWidth > 767) setTimeout(function () { ci.focus(); }, 50);
   }
@@ -73,7 +94,7 @@
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function linkify(s) {
     return esc(s).replace(/(\/(?:mezhgorod|uslugi|kosshy|voprosy|kontakty)[a-z0-9\-\/]*)/g, '<a href="$1">$1</a>')
-      .replace(/(8 707 453 45 18)/g, '<a href="tel:' + CFG.tel + '" data-ev="call">$1</a>');
+      .replace(/(8 701 403 14 34)/g, '<a href="tel:' + CFG.tel + '" data-ev="call">$1</a>');
   }
   function add(role, text) {
     var m = document.createElement("div"); m.className = "msg " + (role === "u" ? "msg-u" : "msg-b");
@@ -110,7 +131,7 @@
     if (!apiOk) return say((local || FALLBACK).a, (local || FALLBACK).q);
     busy = true; var t = dots();
     var ctrl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
-    fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: hist.slice(-12), page: location.pathname }), signal: ctrl ? ctrl.signal : undefined })
+    fetch("/api/chat/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: hist.slice(-12), page: location.pathname }), signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { if (!j.reply) throw new Error("empty"); clearTimeout(timer); t.remove(); add("b", j.reply); hist.push({ role: "assistant", content: j.reply }); setQuick(local && local.q); busy = false; })
       .catch(function () { clearTimeout(timer); t.remove(); apiOk = false; busy = false; var r = local || FALLBACK; say(r.a, r.q); });
