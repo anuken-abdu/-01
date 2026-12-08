@@ -4,8 +4,8 @@
 # ---------- настройки ----------
 BRAND = "Эвакуатор 01"               # рабочее название (01 — код Астаны), поменять на название клиента
 LOGO_NUM = "01"
-SITE = "https://www.evakuator01.kz"
-DOMAIN = "evakuator01.kz"
+SITE = "https://www.01evakuator.kz"
+DOMAIN = "01evakuator.kz"
 PHONE = "+7 701 403 14 34"
 PHONE_LOCAL = "8 701 403 14 34"
 TEL = "+77014031434"

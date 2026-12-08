@@ -7,4 +7,4 @@
 - `src/render_brand.py` — иконки и картинки превью (нужен Playwright), запускать локально после смены заголовков.
 - `api/chat.js` — ИИ-помощник; без `ANTHROPIC_API_KEY` чат отвечает по встроенной базе.
 
-Домен: www.evakuator01.kz (через казахстанский сервер). Статистика: stats.evakuator01.kz, отчёты в Telegram.
+Домен: www.01evakuator.kz (через казахстанский сервер). Статистика: stats.01evakuator.kz, отчёты в Telegram.

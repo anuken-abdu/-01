@@ -35,6 +35,6 @@ function tg(method, body) {
 }
 
 const day = (offset = 0) => new Date(Date.now() - offset * 864e5).toLocaleDateString("sv-SE", { timeZone: "Asia/Almaty" });
-const PANEL = "https://stats.evakuator01.kz/";
+const PANEL = "https://stats.01evakuator.kz/";
 
 module.exports = { hasDB, redis, chats, addChat, delChat, tg, day, PANEL };
