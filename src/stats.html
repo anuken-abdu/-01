@@ -8,7 +8,7 @@
 @font-face{font-family:Geologica;src:url(/assets/fonts/geologica-latin-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF}
 @font-face{font-family:Golos;src:url(/assets/fonts/golos-text-cyrillic-wght-normal.woff2) format("woff2");font-weight:400 900;unicode-range:U+0400-045F}
 @font-face{font-family:Golos;src:url(/assets/fonts/golos-text-latin-wght-normal.woff2) format("woff2");font-weight:400 900;unicode-range:U+0000-00FF}
-:root{--ink:#121212;--y:#ff7a1a;--mut:#6b6b66;--ln:#e4e3de;--bg:#f6f6f3}
+:root{--ink:#121212;--y:#ffd200;--mut:#6b6b66;--ln:#e4e3de;--bg:#f6f6f3}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Golos,system-ui,sans-serif}
 h1,h2{font-family:Geologica,system-ui,sans-serif;font-weight:600;margin:0;letter-spacing:-.01em;font-weight:800}
 .hd{background:var(--ink);color:#fff}.hd-in{max-width:1200px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -42,12 +42,12 @@ h1,h2{font-family:Geologica,system-ui,sans-serif;font-weight:600;margin:0;letter
 <div id="login" class="login" hidden><h1>Статистика</h1><p>Эвакуатор 01 — посетители сайта</p>
 <form id="lf"><label for="pw" style="position:absolute;left:-999px">Пароль</label><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" required><button>Войти</button><div class="err" id="le"></div></form></div>
 <div id="app" hidden>
-<header class="hd"><div class="hd-in"><h1>Эвакуатор<i>01</i></h1><small id="upd"></small><button id="out" type="button">Выйти</button></div></header>
+<header class="hd"><div class="hd-in"><img src="/assets/img/icon-88.webp" alt=""><h1>Эвакуатор<i>01</i></h1><small id="upd"></small><button id="out" type="button">Выйти</button></div></header>
 <main class="w">
 <div class="tabs" role="group" aria-label="Период"><button data-d="1">Сегодня</button><button data-d="7">7 дней</button><button data-d="30">30 дней</button><button data-d="90">90 дней</button></div>
 <div class="kpi" id="kpi"></div>
 <section class="card"><h2>Посетители и обращения по дням</h2><svg class="ch" id="ch" role="img" aria-label="График посетителей по дням"></svg>
-<div class="lg"><span style="--c:#0e0e0e">Посетители</span><span style="--c:#ff7a1a">Звонки и WhatsApp</span></div></section>
+<div class="lg"><span style="--c:#0e0e0e">Посетители</span><span style="--c:#ffd200">Звонки и WhatsApp</span></div></section>
 <div class="g2"><section class="card"><h2>Откуда пришли</h2><ul class="tl" id="src"></ul></section><section class="card"><h2>Города</h2><ul class="tl" id="city"></ul></section></div>
 <div class="g2"><section class="card"><h2>Устройства</h2><ul class="tl" id="dev"></ul><h2 style="margin-top:18px">Системы</h2><ul class="tl" id="os"></ul></section><section class="card"><h2>Страницы входа</h2><ul class="tl" id="page"></ul></section></div>
 <section class="card" style="margin-top:18px"><h2>Последние действия</h2><div class="tw"><table class="ev"><thead><tr><th>Время</th><th>Событие</th><th>Устройство</th><th>Откуда</th><th>Источник</th><th>Страница</th></tr></thead><tbody id="ev"></tbody></table></div></section>
@@ -74,7 +74,7 @@ h1,h2{font-family:Geologica,system-ui,sans-serif;font-weight:600;margin:0;letter
     daily.forEach(function (d, i) {
       var x = P + i * bw, h1 = (H - P * 2) * (d.pv || 0) / max, h2 = (H - P * 2) * ((d.call || 0) + (d.wa || 0)) / max, w = Math.max(2, bw * .38);
       out += '<rect x="' + (x + bw * .1) + '" y="' + (H - P - h1) + '" width="' + w + '" height="' + h1 + '" rx="2" fill="#0e0e0e"><title>' + d.d + ': ' + (d.pv || 0) + ' посетителей</title></rect>';
-      out += '<rect x="' + (x + bw * .1 + w + 2) + '" y="' + (H - P - h2) + '" width="' + w + '" height="' + h2 + '" rx="2" fill="#ff7a1a"><title>' + d.d + ': ' + ((d.call || 0) + (d.wa || 0)) + ' обращений</title></rect>';
+      out += '<rect x="' + (x + bw * .1 + w + 2) + '" y="' + (H - P - h2) + '" width="' + w + '" height="' + h2 + '" rx="2" fill="#ffd200"><title>' + d.d + ': ' + ((d.call || 0) + (d.wa || 0)) + ' обращений</title></rect>';
       if (n <= 31 && (n <= 10 || i % Math.ceil(n / 10) === 0)) out += '<text x="' + (x + bw / 2) + '" y="' + (H - 6) + '" font-size="11" text-anchor="middle" fill="#8a8a84">' + d.d.slice(8) + '.' + d.d.slice(5, 7) + '</text>';
     });
     $("ch").setAttribute("viewBox", "0 0 " + W + " " + H); $("ch").innerHTML = out;

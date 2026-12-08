@@ -39,7 +39,7 @@ P = {
 def ic(n, cls="i"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{P[n]}</g></svg>'
 
-def logo(): return f'<a class="logo" href="/" aria-label="{BRAND} — на главную"><b>Эвакуатор</b><i>{LOGO_NUM}</i></a>'
+def logo(): return f'<a class="logo" href="/" aria-label="{BRAND} — на главную"><img src="/assets/img/icon-44.webp?v={VER}" srcset="/assets/img/icon-88.webp?v={VER} 2x" width="44" height="44" alt=""><b>Эвакуатор</b><i>{LOGO_NUM}</i></a>'
 
 NAV = [("/uslugi/", "Услуги"), ("/mezhgorod/", "Межгород"), (f"/{SAT['slug']}/", SAT["name"]), ("/voprosy/", "Вопросы"), ("/kontakty/", "Контакты")]
 
@@ -168,7 +168,8 @@ def build_home():
     body = f"""<section class="hero"><div class="wrap hero-in">
 <h1>Эвакуатор<br>{CITY_IN}</h1>
 <p class="hero-s">По всем районам города, пригородам и межгород по всему Казахстану. Легковые автомобили, внедорожники, грузовики и спецтехника{", круглосуточно" if WORK_24 else ""}.</p>
-{bigtel()}</div></section>
+{bigtel()}</div>
+<div class="wrap hero-art"><img src="/assets/img/truck-1000.webp?v={VER}" srcset="/assets/img/truck-640.webp?v={VER} 640w, /assets/img/truck-1000.webp?v={VER} 1000w, /assets/img/truck-1400.webp?v={VER} 1400w" sizes="(min-width: 1100px) 1000px, 94vw" width="1000" height="313" fetchpriority="high" alt="Эвакуатор-платформа {BRAND} {CITY_IN}"></div></section>
 {blk("Что перевозим", svc_rows(), "Автомобиль едет на платформе, а не на тросе.")}
 <section class="blk blk-d"><div class="wrap"><div class="bd-top"><h2>Межгород {CITY_FROM}</h2><a class="lnk" href="/mezhgorod/">Все направления {ic("arrow")}</a></div>{board()}
 <p class="bd-more">А также {", ".join(OTHER_CITIES)} и другие города Казахстана.</p></div></section>
@@ -274,7 +275,7 @@ def build_assets():
     shutil.copytree(ROOT / "assets", DIST / "assets", dirs_exist_ok=True)
     shutil.copy(ROOT / "src" / "app.js", DIST / "assets" / "app.js")
     if (ROOT / "images").exists(): shutil.copytree(ROOT / "images", DIST / "images", dirs_exist_ok=True)
-    for f in ("favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-icon.png"):
+    for f in ("favicon.ico", "favicon-32.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"):
         if (ROOT / "assets" / f).exists(): shutil.copy(ROOT / "assets" / f, DIST / f)
 
 if __name__ == "__main__":
