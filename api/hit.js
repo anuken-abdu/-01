@@ -1,5 +1,6 @@
 const { chats, PANEL, redis } = require("./_lib");
 const D = require("./_device");
+const X = require("./_extra");
 // Отчёт о посетителях в Telegram: новый посетитель (с устройства, города и источника) и клики «Позвонить» / WhatsApp / чат.
 // Telegram: TG_BOT_TOKEN (TG_CHAT_ID необязателен: отчёты уходят тому, кто последним написал боту /start). Панель stats.01evakuator.kz: база Upstash Redis (KV_REST_API_URL, KV_REST_API_TOKEN).
 // Без этих переменных соответствующая часть молча пропускается.
@@ -27,6 +28,9 @@ function source(ref, q, own) {
 }
 const CITY_RU = { Astana: "Астана", "Nur-Sultan": "Астана", Nursultan: "Астана", Kosshy: "Косшы", Qosshy: "Косшы", Akmol: "Акмол", "Shortandy": "Шортанды", Stepnogorsk: "Степногорск", Kokshetau: "Кокшетау", Shchuchinsk: "Щучинск", Almaty: "Алматы", Shymkent: "Шымкент", Karaganda: "Караганда", Qaraghandy: "Караганда", Pavlodar: "Павлодар", Kostanay: "Костанай", Aktobe: "Актобе", Atyrau: "Атырау", Oral: "Уральск", Uralsk: "Уральск", Aktau: "Актау", Taraz: "Тараз", Semey: "Семей", "Ust-Kamenogorsk": "Усть-Каменогорск", Oskemen: "Усть-Каменогорск", Petropavl: "Петропавловск", Kyzylorda: "Кызылорда", Turkistan: "Туркестан", Moscow: "Москва" };
 const LABEL = { pv: "Новый посетитель", call: "Нажал «Позвонить»", wa: "Нажал WhatsApp", chat: "Открыл чат с менеджером", app: "Установил приложение" };
+
+// примерные координаты города посетителя (от Vercel) — для радара в панели
+function geo(req, k) { const v = parseFloat(req.headers["x-vercel-ip-" + k]); return isFinite(v) ? Math.round(v * 100) / 100 : undefined; }
 
 module.exports = async (req, res) => {
   if (require("./_lib").cors(req, res)) return;
@@ -74,15 +78,16 @@ module.exports = async (req, res) => {
         cmds.push(["HINCRBY", k + ":" + day, v, 1], ["EXPIRE", k + ":" + day, ttl]);
       if (+b.n > 1) cmds.push(["HINCRBY", "d:" + day, "ret", 1]);
     }
-    cmds.push(["LPUSH", "ev", JSON.stringify({ t, ts: Date.now(), dev: s(mdl + ", " + D.browser(ua), 90), city: s(where, 50), src: s(source(b.r, q, OWN), 80), p: s(b.p || "/", 100), n: Math.min(+b.n || 1, 999) })], ["LTRIM", "ev", 0, 299]);
+    cmds.push(["LPUSH", "ev", JSON.stringify({ t, ts: Date.now(), dev: s(mdl + ", " + D.browser(ua), 90), city: s(where, 50), src: s(source(b.r, q, OWN), 80), p: s(b.p || "/", 100), n: Math.min(+b.n || 1, 999), la: geo(req, "latitude"), lo: geo(req, "longitude") })], ["LTRIM", "ev", 0, 299]);
     jobs.push(redis(cmds));
   }
   const list = token ? await chats() : [];
   for (const chat of list) jobs.push(fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ chat_id: chat, text: lines.join("\n"), parse_mode: "HTML", disable_web_page_preview: true, disable_notification: t === "pv",
-        reply_markup: { inline_keyboard: [[{ text: "Панель статистики", url: PANEL }]] } }),
+        reply_markup: { inline_keyboard: [[+chat > 0 ? { text: "Панель статистики", web_app: { url: PANEL } } : { text: "Панель статистики", url: PANEL }]] } }),
     }).catch(() => {}));
   await Promise.all(jobs);
+  if (KVU && KVT && (t === "call" || t === "wa")) { try { await X.achieve(require("./_lib"), s(process.env.SITE_NAME || "01evakuator.kz", 40), PANEL); } catch (e) {} }
   done();
 };
