@@ -99,8 +99,10 @@ def page(url, title, desc, body, cur="", ld=(), crumbs=None, og=None, og_title=N
     if crumbs: lds.append(ld_crumbs([("/", "Главная")] + crumbs))
     if url == "/": lds.append({"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "inLanguage": "ru"})
     tag_id = GA_ID or GADS_ID
+    gtm = (f'<script async src="https://www.googletagmanager.com/gtm.js?id={GTM}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());</script>') if GTM else ""
     ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={tag_id}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());'
           + "".join(f'gtag("config","{x}");' for x in (GA_ID, GADS_ID) if x) + "</script>") if tag_id else ""
+    if gtm: ga = ""   # один тег Google на страницу
     cr = ""
     if crumbs:
         cr = '<nav class="crumbs" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li>' + "".join(
@@ -109,7 +111,7 @@ def page(url, title, desc, body, cur="", ld=(), crumbs=None, og=None, og_title=N
     cfg = json.dumps({"api": "https://evakuator01.vercel.app", "ads": [GADS_ID, GADS_CALL_LABEL, GADS_WA_LABEL], "tel": TEL, "phone": PHONE_LOCAL, "wa": WA, "h24": WORK_24, "hours": HOURS, "ig": INSTAGRAM, "city": CITY, "sat": [SAT["slug"], SAT["name"]], "routes": [[r[0], r[1]] for r in ROUTES]}, ensure_ascii=False)
     full = SITE + url
     return f'''<!doctype html>
-<html lang="ru"><head>
+<html lang="ru"><head>{gtm}
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 {ga}
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">

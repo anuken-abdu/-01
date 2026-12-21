@@ -14,6 +14,7 @@ INSTAGRAM = ""                       # ссылка на Instagram, если п�
 INSTAGRAM_NICK = ""
 WORK_24 = False                      # True — если клиент подтвердит, что работают круглосуточно
 HOURS = "Круглосуточно, без выходных" if WORK_24 else ""
+GTM = "GTM-KW9DM47D"                # тег Google (контейнер), вставляется сразу после <head> на всех страницах
 GA_ID = ""                           # Google Analytics 4 / тег Google, например "G-XXXXXXX"
 GADS_ID = ""                         # тег Google Ads, например "AW-123456789"
 GADS_CALL_LABEL = ""                 # метка конверсии «Звонок»
